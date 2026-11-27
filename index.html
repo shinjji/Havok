@@ -1888,10 +1888,7 @@ function proxyImg(url) {
   if (!/^https?:\/\//i.test(url) && !url.includes('/')) {
     return `images/${encodeURIComponent(url)}`;
   }
-  // Legacy Google Drive link → proxied via wsrv.nl
-  const match = url.match(/[-\w]{25,}/);
-  if (!match) return url;
-  return `https://wsrv.nl/?url=https://drive.google.com/uc?export%3Dview%26id%3D${match[0]}`;
+  return url;
 }
 
 // ============================================================
